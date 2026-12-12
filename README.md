@@ -22,7 +22,8 @@
 8. [API reference](#api-reference)
 9. [Testing](#testing)
 10. [Project structure](#project-structure)
-11. [Known limitations](#known-limitations)
+11. [AI-assisted development (Code0)](#ai-assisted-development-code0)
+12. [Known limitations](#known-limitations)
 
 ---
 
@@ -324,6 +325,12 @@ stockpilot/
         ├── pages/
         └── test/
 ```
+
+---
+
+## AI-assisted development (Code0)
+
+Parts of this project were developed with the **CodeZero AI IDE ("Code0")** VS Code extension by Frigga Labs (`frigga.code0`), using GitHub Copilot as its AI provider. Each Code0-assisted activity (the prompt, what Code0 did, what I kept or changed, and how I verified it) is recorded in [docs/CODE0_ACTIVITY_LOG.md](docs/CODE0_ACTIVITY_LOG.md), with screenshots in [docs/code0-evidence/](docs/code0-evidence/). Commits that come from a Code0 activity say so in their message.
 
 ---
 
