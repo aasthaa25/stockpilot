@@ -95,7 +95,7 @@ export default function MovementsPage() {
           <EmptyState icon={History} title="No movements found" description={active ? 'No ledger entries match these filters.' : 'Stock operations will be recorded here.'} />
         ) : (
           <div className={loading ? 'opacity-60' : ''}>
-            <Table minWidth={1180}>
+            <Table minWidth={1080}>
               <thead className="border-b border-slate-100">
                 <tr><Th>Date & time</Th><Th>Type</Th><Th>Product</Th><Th align="right">Qty</Th><Th>Location</Th><Th align="right">Balance after</Th><Th>Reason / ref</Th><Th>User</Th></tr>
               </thead>
@@ -104,8 +104,8 @@ export default function MovementsPage() {
                   <tr key={m._id} className="align-top hover:bg-slate-50/70">
                     <Td className="tabular whitespace-nowrap text-slate-600">{formatDateTime(m.createdAt)}</Td>
                     <Td><MovementTypeBadge type={m.type} /></Td>
-                    <Td>
-                      <Link to={`/products/${m.product}`} className="font-medium whitespace-nowrap text-slate-900 hover:text-blue-600">{m.productName}</Link>
+                    <Td className="max-w-[220px]">
+                      <Link to={`/products/${m.product}`} title={m.productName} className="block truncate font-medium text-slate-900 hover:text-blue-600">{m.productName}</Link>
                       <p className="font-mono text-xs text-slate-500">{m.productSku}</p>
                     </Td>
                     <Td align="right" className={`tabular font-semibold ${qtyTone(m)}`}>{signedQty(m)}</Td>
@@ -115,9 +115,9 @@ export default function MovementsPage() {
                         ? <span className="whitespace-nowrap">{formatNumber(m.fromBalanceAfter)} → {formatNumber(m.toBalanceAfter)}</span>
                         : formatNumber(m.toBalanceAfter ?? m.fromBalanceAfter)}
                     </Td>
-                    <Td className="max-w-xs">
+                    <Td className="max-w-[200px]">
                       <p className="truncate text-slate-700" title={m.reason}>{m.reason || '—'}</p>
-                      {m.reference && <p className="font-mono text-xs text-slate-500">{m.reference}</p>}
+                      {m.reference && <p className="truncate font-mono text-xs text-slate-500">{m.reference}</p>}
                     </Td>
                     <Td className="whitespace-nowrap text-slate-600">{m.performedByName}</Td>
                   </tr>

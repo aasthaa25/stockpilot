@@ -1,23 +1,28 @@
 # StockPilot
 
+[![CI](https://github.com/aasthaa25/stockpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/aasthaa25/stockpilot/actions/workflows/ci.yml)
+
 **Smart Inventory & Warehouse Management System** — a full-stack MERN application for tracking products, stock levels and stock movements across multiple warehouses, with role-based access, an auditable ledger, live analytics and low-stock alerts.
 
 > Built with React · Vite · Tailwind CSS · Node.js · Express · MongoDB/Mongoose · JWT · Zod · Recharts
+
+![StockPilot dashboard](docs/screenshots/01-dashboard.png)
 
 ---
 
 ## Contents
 
 1. [Features](#features)
-2. [Quick start](#quick-start)
-3. [Configuration](#configuration)
-4. [Demo accounts](#demo-accounts)
-5. [Architecture](#architecture)
-6. [Stock-safety design](#stock-safety-design-transactions--fallback)
-7. [API reference](#api-reference)
-8. [Testing](#testing)
-9. [Project structure](#project-structure)
-10. [Known limitations](#known-limitations)
+2. [Screenshots](#screenshots)
+3. [Quick start](#quick-start)
+4. [Configuration](#configuration)
+5. [Demo accounts](#demo-accounts)
+6. [Architecture](#architecture)
+7. [Stock-safety design](#stock-safety-design-transactions--fallback)
+8. [API reference](#api-reference)
+9. [Testing](#testing)
+10. [Project structure](#project-structure)
+11. [Known limitations](#known-limitations)
 
 ---
 
@@ -48,6 +53,20 @@
 | Manage users & roles | ✓ | | |
 
 Self-registration always creates a **Staff** account — a client can never assign itself a higher role.
+
+---
+
+## Screenshots
+
+| Products | Product detail |
+|---|---|
+| ![Products](docs/screenshots/02-products.png) | ![Product detail](docs/screenshots/03-product-detail.png) |
+| **Stock transfer with live balance preview** | **Movement ledger** |
+| ![Stock transfer](docs/screenshots/04-stock-transfer.png) | ![Movement ledger](docs/screenshots/05-ledger.png) |
+| **Stock alerts** | **Warehouses** |
+| ![Stock alerts](docs/screenshots/06-alerts.png) | ![Warehouses](docs/screenshots/07-warehouses.png) |
+| **Sign in** | |
+| ![Sign in](docs/screenshots/08-login.png) | |
 
 ---
 
@@ -267,6 +286,8 @@ npm test --prefix client    # frontend: Vitest + React Testing Library (happy-do
 **Frontend (14 tests)** — `client/src/test/`
 - Currency formatting, client-side Zod validation (quantities, transfers, adjustments, SKU, password confirmation), permission matrix, ledger quantity signs.
 - `ProtectedRoute` redirects anonymous users and blocks wrong roles; status badges always carry a text label; login form validation and server error display.
+
+**Continuous integration** — `.github/workflows/ci.yml` runs both suites and a production build of the web app on every push and pull request (Node 22, Ubuntu). The badge at the top of this README shows the latest result.
 
 ---
 
