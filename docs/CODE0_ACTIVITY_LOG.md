@@ -16,7 +16,7 @@
 
 **Setup:** CodeZero Chat panel in VS Code, AI provider **Copilot** (GitHub Copilot CLI 1.0.125, signed in), agent **Code-Zero**.
 
-## Activities (3–5)
+## Activities 
 
 ### Activity 1 — Understanding the stock-transfer safety logic
 
