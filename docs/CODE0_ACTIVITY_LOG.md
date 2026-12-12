@@ -34,14 +34,3 @@
 
 ---
 
-Template for the next activities:
-
-### Activity N — <short title>
-
-- **Date / time:**
-- **File(s) / area:** e.g. `server/src/services/inventory.service.js`
-- **What I asked Code0 to do:** (prompt or action, verbatim if possible)
-- **What Code0 produced:**
-- **What I kept, changed or rejected — and why:**
-- **How I verified it:** (test command run + result, or manual check)
-- **Evidence:** screenshot filename in `docs/code0-evidence/`, commit hash
