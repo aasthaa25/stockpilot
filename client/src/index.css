@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-navy-50: #eef2fa;
+  --color-navy-100: #d5def0;
+  --color-navy-200: #aebfe0;
+  --color-navy-300: #8098c6;
+  --color-navy-400: #5872a8;
+  --color-navy-500: #3d5689;
+  --color-navy-600: #2c416d;
+  --color-navy-700: #213357;
+  --color-navy-800: #172644;
+  --color-navy-900: #101b33;
+  --color-navy-950: #0a1224;
+
+  /* Chart palette — validated categorical order (fixed, never cycled) */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
+  --color-series-4: #f2a600;
+  --color-series-5: #ee7fac;
+  --color-series-6: #008a17;
+  --color-series-7: #6a4ce2;
+  --color-series-8: #ec4647;
+
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-scale-in: scale-in 160ms ease-out;
+  --animate-slide-in: slide-in 220ms ease-out;
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scale-in { from { opacity: 0; transform: scale(.97) translateY(4px); } to { opacity: 1; transform: none; } }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-slate-50 text-slate-800; font-feature-settings: "cv11", "ss01"; }
+  ::selection { @apply bg-blue-100 text-blue-900; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(148 163 184 / .4); border-radius: 8px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
